@@ -24,6 +24,222 @@
 	<!-- Fontawesome -->
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
 	<link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+
+	<!-- Modern visual refresh: keeps the existing page structure and assets -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--sinitis-ink: #17243a;
+			--sinitis-muted: #64748b;
+			--sinitis-primary: #176b68;
+			--sinitis-accent: #e5a85b;
+			--sinitis-paper: #f7f9fc;
+			--sinitis-white: #fff;
+		}
+		html { scroll-behavior: smooth; }
+		body {
+			font-family: "DM Sans", sans-serif;
+			color: var(--sinitis-ink);
+			background: var(--sinitis-white);
+			-webkit-font-smoothing: antialiased;
+		}
+		h1, h2, h3, h4, h5, h6 {
+			font-family: "Manrope", sans-serif;
+			color: var(--sinitis-ink);
+			font-weight: 800;
+			letter-spacing: -.035em;
+		}
+		p { color: var(--sinitis-muted); line-height: 1.8; }
+		a { transition: color .25s ease, background .25s ease, transform .25s ease; }
+		.main-header { position: relative; }
+		.main-header .box-header {
+			z-index: 1002;
+			padding: 14px 28px;
+			background: rgba(255,255,255,.94);
+			backdrop-filter: blur(14px);
+			-webkit-backdrop-filter: blur(14px);
+			box-shadow: 0 5px 28px rgba(23,36,58,.07);
+		}
+		.box-logo img { width: 76px; height: auto; }
+		.box-intro {
+			min-height: min(760px, 88vh);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: relative;
+			overflow: hidden;
+			background-position: center;
+			background-size: cover;
+		}
+		.box-intro:before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: linear-gradient(115deg, rgba(12,29,48,.82), rgba(15,72,72,.58));
+			z-index: 0;
+		}
+		.box-intro .table-cell { position: relative; z-index: 1; padding: 110px 22px 90px; }
+		.box-intro .box-headline {
+			font-family: "Manrope", sans-serif;
+			font-size: clamp(34px, 6vw, 76px);
+			line-height: 1.12;
+			letter-spacing: -.055em;
+			font-weight: 800;
+			max-width: 980px;
+			margin: 0 auto 24px;
+		}
+		.box-intro .box-headline span, .box-intro .box-headline b { color: #fff; }
+		.box-intro h1 {
+			color: rgba(255,255,255,.88);
+			font-family: "DM Sans", sans-serif;
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: .22em;
+		}
+		.box-intro .mouse { z-index: 2; }
+		.about { padding: 100px 0 65px; margin-top: 0 !important; }
+		.about img { max-width: min(320px, 80%); height: auto; }
+		.about .lead {
+			font-size: clamp(17px, 2vw, 21px);
+			line-height: 1.85;
+			font-weight: 500;
+			color: #526176;
+		}
+		.facts {
+			padding: 64px 0;
+			margin-top: 35px !important;
+			background: var(--sinitis-paper);
+		}
+		.count-item {
+			padding: 26px 14px;
+			border: 1px solid #e8edf3;
+			border-radius: 18px;
+			background: #fff;
+			box-shadow: 0 12px 35px rgba(23,36,58,.045);
+			transition: transform .25s ease, box-shadow .25s ease;
+		}
+		.count-item:hover { transform: translateY(-5px); box-shadow: 0 18px 42px rgba(23,36,58,.09); }
+		.count-item i { color: var(--sinitis-primary); font-size: 27px; }
+		.count-item .numscroller { color: var(--sinitis-ink); font-family: "Manrope",sans-serif; font-weight: 800; }
+		.count-name-intro { color: var(--sinitis-muted); font-weight: 600; }
+		.team, .portfolio { padding-top: 95px; padding-bottom: 95px; }
+		.team { background: #fff; }
+		.section-title-parralax h2, .section-title h2 {
+			font-size: clamp(30px, 4vw, 46px);
+			letter-spacing: -.045em;
+			margin-bottom: 18px;
+		}
+		.module-subtitle { max-width: 720px; margin: 0 auto; font-size: 16px; }
+		.process-numbers {
+			color: var(--sinitis-primary);
+			font-family: "Manrope", sans-serif;
+			font-weight: 800;
+			letter-spacing: .12em;
+		}
+		.team-member { margin-bottom: 28px; }
+		.member-thumb, .portfolio_item {
+			overflow: hidden;
+			border-radius: 18px;
+			box-shadow: 0 14px 38px rgba(23,36,58,.12);
+			background: #edf2f6;
+		}
+		.member-thumb > img {
+			width: 100%;
+			height: 300px;
+			object-fit: cover;
+			transition: transform .55s ease;
+		}
+		.member-thumb:hover > img, .portfolio_item:hover > img { transform: scale(1.045); }
+		.team-member > h6 { margin-top: 18px; font-size: 17px; }
+		.overlay { background: rgba(15,40,53,.84); }
+		.services {
+			padding: 110px 0;
+			background-position: center;
+			background-size: cover;
+		}
+		.services .section-overlay { background: rgba(12,34,48,.78); }
+		.services h2, .services h6, .services .process-numbers { color: #fff; }
+		.services .module-subtitle, .services p { color: rgba(255,255,255,.78); }
+		.services .col-full { padding: 26px 30px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,.16); border-radius: 16px; background: rgba(255,255,255,.07); }
+		.services .col-full i { color: #f2c17f; font-size: 26px; }
+		.services .col-full h6 { font-size: 19px; margin-top: 12px; }
+		.portfolio { background: var(--sinitis-paper); }
+		.portfolio_filter { display: flex; flex-direction: column; gap: 10px; padding: 0; }
+		.portfolio_filter li { list-style: none; }
+		.portfolio_filter a {
+			display: inline-block;
+			padding: 9px 14px;
+			border-radius: 30px;
+			color: var(--sinitis-muted);
+			font-weight: 600;
+			text-transform: capitalize;
+		}
+		.portfolio_filter a.active, .portfolio_filter a:hover { color: #fff; background: var(--sinitis-primary); }
+		.portfolio_container { display: flex; flex-wrap: wrap; }
+		.portfolio_container > div { margin-bottom: 22px; }
+		.portfolio_item { position: relative; height: 245px; }
+		.portfolio_item > img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+		.portfolio_item_hover { border-radius: 18px; background: rgba(15,40,53,.78); }
+		.item_info span { font-family: "Manrope",sans-serif; font-weight: 800; }
+		.testimonials {
+			padding: 110px 0;
+			background-position: center;
+			background-size: cover;
+			position: relative;
+		}
+		.testimonials:before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: rgba(13,34,48,.72);
+		}
+		.testimonials .container { position: relative; z-index: 1; }
+		.testimonials h5, .testimonials .author { color: #fff; }
+		.testimonials h5 { font-size: clamp(20px, 3vw, 30px); line-height: 1.5; }
+		.testimonials .avatar img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.8); }
+		.contact { padding: 95px 0; }
+		.contact h4, .newsletter h4 { font-size: 30px; }
+		.default-btn, button.default-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 14px 24px;
+			border: 0;
+			border-radius: 30px;
+			background: var(--sinitis-primary);
+			color: #fff !important;
+			font-weight: 700;
+			box-shadow: 0 9px 22px rgba(23,107,104,.2);
+		}
+		.default-btn:hover, button.default-btn:hover { background: #105452; transform: translateY(-2px); }
+		.input_1 input { border-radius: 10px; }
+		.main-footer { background: #14243a; color: rgba(255,255,255,.75); }
+		.main-footer p, .main-footer address, .main-footer li, .main-footer h4 { color: rgba(255,255,255,.78); }
+		.main-footer h4 { color: #fff; }
+		.main-footer .logo-footer { max-width: 150px; }
+		.copyright-section { border-top: 1px solid rgba(255,255,255,.12); }
+		@media (max-width: 767px) {
+			.main-header .box-header { padding: 10px 16px; }
+			.box-intro { min-height: 680px; }
+			.box-intro .table-cell { padding: 100px 18px 80px; }
+			.about, .team, .portfolio, .contact { padding-top: 65px; padding-bottom: 65px; }
+			.facts { padding: 38px 0; }
+			.count-item { margin-bottom: 14px; }
+			.services { padding: 70px 0; }
+			.services .col-full { padding: 22px; }
+			.portfolio_filter { flex-direction: row; flex-wrap: wrap; margin-bottom: 25px; }
+			.portfolio_filter a { font-size: 13px; padding: 8px 11px; }
+			.portfolio_item { height: 230px; }
+			.testimonials { padding: 75px 0; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			html { scroll-behavior: auto; }
+			*, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+		}
+	</style>
+
 </head>
 
 <body class="animsition">
@@ -276,8 +492,8 @@
 					<div class="section-title mb-100">
 						<div class="process-numbers">03</div>
 						<h2>portfolio</h2>
-						<p class="module-subtitle">.</p>
-					</div>"Unlocking global opportunities, one student at a time. Our study abroad consultancy opens doors to transformative experiences and limitless horizons. #StudyAbroad #sinitisConsultancy"
+						<p class="module-subtitle">A glimpse of our community, events and student journeys.</p>
+					</div>
 				</div>
 			</div>
 			<!-- categories  -->
@@ -305,7 +521,7 @@
 					<div class="col-md-4 students">
 						<div  class="portfolio_item work-grid">
 							<img src="assets/img/meeting1.jpeg" alt="image">
-							<div class="portfolio_item_hover">l
+							<div class="portfolio_item_hover">
 								<div class="item_info">
 									<span>Our Founder </span>
 									<em>Dr alameen MBBS</em>
@@ -319,7 +535,7 @@
 					<div class="col-md-4 students">
 						<div  class="portfolio_item work-grid">
 							<img src="assets/img/meeting2.jpeg" alt="image">
-							<div class="portfolio_item_hover">l
+							<div class="portfolio_item_hover">
 								<div class="item_info">
 									<span>Our Founder </span>
 									<em>Dr alameen MBBS</em>
@@ -334,7 +550,7 @@
 						<div class="col-md-4 students">
 						<div  class="portfolio_item work-grid">
 							<img src="assets/img/meeting3.jpeg" alt="image">
-							<div class="portfolio_item_hover">l
+							<div class="portfolio_item_hover">
 								<div class="item_info">
 									<span>Our Founder </span>
 									<em>Dr alameen MBBS</em>
@@ -347,7 +563,7 @@
 					<div class="col-md-4 students">
 						<div  class="portfolio_item work-grid">
 							<img src="assets/img/students.jpeg" alt="image">
-							<div class="portfolio_item_hover">l
+							<div class="portfolio_item_hover">
 								<div class="item_info">
 									<span>Our Founder </span>
 									<em>Dr alameen MBBS</em>
@@ -360,7 +576,7 @@
 				
 					<div class="col-md-4  cricket">
 						<div class="portfolio_item work-grid">
-							<img src="assets/img/cricket.jpeg" alt="image">
+							<img src="assets/img/cricket1.jpeg" alt="image">
 							<div class="portfolio_item_hover">
 								<div class="item_info">
 									<span>2024 cricket tournament</span>
@@ -411,7 +627,7 @@
 					</div>
 					<div class="col-md-4 football">
 						<div  class="portfolio_item work-grid">
-							<img src="assets/img/footbal2.jpeg" alt="image">
+							<img src="assets/img/football2.jpeg" alt="image">
 			
 							<div class="portfolio_item_hover">
 								<div class="item_info">
@@ -422,17 +638,6 @@
 						</div>
 					</div>
 
-					<div class="col-md-4 football">
-						<div  class="portfolio_item work-grid">
-							<img src="assets/img/football3.jpeg" alt="image">
-			
-							<div class="portfolio_item_hover">
-								<div class="item_info">
-									<span>2024 sinitis football tournament</span>
-									<em>football</em>
-								</div>
-							</div>
-						</div>
 					</div>
 
 					<div class="col-md-4 football">
